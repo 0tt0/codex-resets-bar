@@ -2,7 +2,16 @@
 // 语言跟随宿主（Metrix.Bar）显示语言：Worker 创建时捕获的 navigator.language 快照（BCP 47）。
 // zh* → 中文，其余 → 英文；无 languagechange 事件，切换系统/宿主语言后需重载看板才生效。
 
-export const LANG = String(navigator.language || "en").toLowerCase().startsWith("zh") ? "zh" : "en";
+// 语言跟随宿主：初始取 navigator.language，读到 app.locale 后覆盖
+let lang = String(navigator.language || "en").toLowerCase().startsWith("zh") ? "zh" : "en";
+
+export const LANG = () => lang;
+
+export function setLang(locale) {
+  const tag = String(locale || "").toLowerCase();
+  if (tag.startsWith("zh")) lang = "zh";
+  else if (/^[a-z]{2}(-|$)/.test(tag)) lang = "en";
+}
 
 // 站点链接按语言区分：中文走 /zh-CN，英文走主站
 export const SITE = LANG === "zh" ? "https://codex-resets.com/zh-CN" : "https://codex-resets.com";
@@ -107,6 +116,6 @@ const I18N = {
 };
 
 export const t = (key, ...args) => {
-  const v = (I18N[LANG] || {})[key];
+  const v = (I18N[lang] || {})[key];
   return v === undefined ? key : (typeof v === "function" ? v(...args) : v);
 };
