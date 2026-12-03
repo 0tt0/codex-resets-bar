@@ -1,8 +1,10 @@
 # Codex Resets Bar
 
+[English](README.md) · **简体中文**
+
 Codex 额度什么时候重置，你不用再盯着官网刷新。
 
-一个常驻菜单栏的 [Metrix.Bar](https://metrix.bar) 看板，盯着 OpenAI Codex 的重置公告，一有动静就告诉你。[English](README.md)
+一个常驻菜单栏的 [Metrix.Bar](https://metrix.bar) 看板，盯着 OpenAI Codex 的重置公告，一有动静就告诉你。
 
 ## 安装
 

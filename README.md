@@ -1,8 +1,10 @@
 # Codex Resets Bar
 
+**English** · [简体中文](README.zh-CN.md)
+
 Never miss a Codex quota reset again.
 
-A menu bar dashboard for [Metrix.Bar](https://metrix.bar) that watches OpenAI Codex reset announcements and tells you when one lands. [中文说明](README.zh-CN.md)
+A menu bar dashboard for [Metrix.Bar](https://metrix.bar) that watches OpenAI Codex reset announcements and tells you when one lands.
 
 ## Install
 
