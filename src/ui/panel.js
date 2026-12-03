@@ -1,8 +1,8 @@
-// 面板与托盘：Header / Hero / Watch / Stats / Calendar / Feed / Footer。
+// 面板、托盘与刘海：Header / Hero / Watch / Stats / Calendar / Feed / Footer。
 // 只做渲染；取数、状态与交互在 store.js。
 
 import { FEED_COUNT, H, SHOT_HEIGHT, SITE, W } from "../constants.js";
-import { isSharing, reload, loading, openSite, phase, setTz, share, state } from "../store.js";
+import { isSharing, notchActivity, openSite, phase, reload, loading, setTz, share, state, unreadCount } from "../store.js";
 import { CODEX_ICON } from "../icons.js";
 import { absTime, daysSince, fmtDays, hhmm, monthLabel, monthLabelWidth, pad2, relTime } from "../time.js";
 import { t } from "../i18n.js";
@@ -215,22 +215,150 @@ function Body() {
 }
 
 // ---------------------------------------------------------------------------
-// 托盘 / 面板
+// 托盘 / 刘海 / 面板
 // ---------------------------------------------------------------------------
+
+/** 距上次重置天数：优先用接口给的，缺了按公告时间自算 */
+const daysSinceLast = () => {
+  const s = state.status;
+  const latest = s && s.latest;
+  return (s && s.daysSinceLast != null ? s.daysSinceLast : null)
+    ?? daysSince((s && s.lastResetAt) || (latest && latest.at) || "");
+};
+
+// 菜单栏标题与刘海右翼都受宿主「≤4 字符」约束：脏数据（负数/三位数天）会越界，
+// 与 agy 版一致地钳到 4 字符。
+const daysBadge = days => {
+  const text = `${fmtDays(days)}d`;
+  return text.length > 4 ? "999d" : text;
+};
+
+const shortText = (text, max) => {
+  const s = String(text || "").replace(/\s+/g, " ").trim();
+  return s.length > max ? `${s.slice(0, max - 1)}…` : s;
+};
+
+/** 最近 N 天每天的重置密度（local 日期；按 regular / banked 分开计数） */
+function dayCounts(days) {
+  const buckets = {};
+  for (const r of state.resets) {
+    if (!r.at) continue;
+    const key = r.at.slice(0, 10);
+    const bucket = (buckets[key] ||= { regular: 0, banked: 0 });
+    bucket[r.type === "banked" ? "banked" : "regular"] += 1;
+  }
+  const out = [];
+  for (let back = days - 1; back >= 0; back -= 1) {
+    const d = new Date(Date.now() - back * 864e5);
+    out.push(buckets[`${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`] || { regular: 0, banked: 0 });
+  }
+  return out;
+}
+
+// 托盘面积图：近 30 天，宽 119（16..240 整数）、height 必须字面量 22
+const TRAY_DAYS = 30;
+const TRAY_WIDTH = 119;
+const TRAY_HEIGHT = 22;
+const TRAY_MENU_ANNOUNCEMENTS = 3;
+
+/**
+ * tray.content（仅 macOS，需 caniuse("render.tray.content")）：近 30 天重置密度面积图。
+ * 宿主类型 Metrix.TrayContentRoot 要求根节点带 type，尺寸在 props.width/props.height；
+ * 这里只有 Row / Chart 两种节点，Box/background 等面板组件在 tray.content 里不存在。
+ * 双色：两条 series（regular / banked）对应日历的橙 / 蜜桃两种类型。
+ */
+function trayContent() {
+  if (!state.caps.trayContent) return null;
+  const counts = dayCounts(TRAY_DAYS);
+  const series = key => ({
+    name: key === "banked" ? t("徽章备用") : t("徽章常规"),
+    points: counts.map((day, index) => ({ x: index, y: day[key] })),
+  });
+  return {
+    type: "Row",
+    props: { width: TRAY_WIDTH, height: TRAY_HEIGHT, alignItems: "center" },
+    children: [{
+      type: "Chart",
+      props: {
+        width: TRAY_WIDTH,
+        height: TRAY_HEIGHT,
+        type: "area",
+        series: [series("regular"), series("banked")],
+      },
+    }],
+  };
+}
+
+/** tray.menu：未读徽章 + 最新公告相对时间 + 最近 3 条子菜单；菜单项带 id 便于就地 patch */
+function trayMenu() {
+  const latest = state.status && state.status.latest;
+  const unread = unreadCount();
+  // id 必须稳定且唯一：宿主按 id 就地 patch，两条无 id 的公告会撞成同一个 announcement-，
+  // 刷新时后一条的内容会打到前一条上，所以与 agy 一样加 index 兜底。
+  const items = state.resets.slice(0, TRAY_MENU_ANNOUNCEMENTS).map((r, index) => ({
+    id: `announcement-${r.id || index}`,
+    label: shortText(r.text, 40) || t("公告标题"),
+    ...(r.at ? { subtitle: relTime(r.at) } : {}),
+    onClick: () => $metrix.openURL(r.url || SITE),
+  }));
+  const menu = [{ id: "open-site", label: t("菜单打开官网"), onClick: openSite }];
+  if (items.length) {
+    menu.unshift({
+      id: "announcements",
+      label: t("最新公告"),
+      ...(latest && latest.at ? { subtitle: relTime(latest.at) } : {}),
+      ...(unread > 0 ? { badge: String(unread) } : {}),
+      items,
+    });
+  }
+  return menu;
+}
+
 export function tray() {
   const s = state.status;
   const latest = s && s.latest;
-  const days = (s && s.daysSinceLast != null ? s.daysSinceLast : null)
-    ?? daysSince((s && s.lastResetAt) || (latest && latest.at) || "");
+  const days = daysSinceLast();
+  const content = trayContent();
   const item = {
     icon: CODEX_ICON,
     iconTemplate: true,
-    title: days != null ? `${fmtDays(days)}d` : state.error ? "!" : "—",
+    // 不支持 tray.content 的宿主（非 macOS / 旧版）继续用 title 降级
+    title: days != null ? daysBadge(days) : state.error ? "!" : "—",
     tooltip: latest && latest.text ? `Codex Resets · ${t("托盘最近重置")}${relTime(latest.at)} · ${latest.text.slice(0, 60)}` : "Codex Resets",
-    menu: [{ label: t("菜单打开官网"), onClick: openSite }],
+    menu: trayMenu(),
+    ...(content ? { content } : {}),
   };
   if (!state.status && state.error) item.error = state.error;
   return item;
+}
+
+/** 刘海（Plus）：compact 只留天数，expanded 给最新公告摘要与官网入口 */
+export function notch() {
+  if (!state.caps.notch) return null;
+  const latest = state.status && state.status.latest;
+  const days = daysSinceLast();
+  const badge = days != null ? daysBadge(days) : "—";
+  const activity = notchActivity();
+  return {
+    compact: {
+      leading: Icon("refresh-cw", 12, C.CARD),
+      trailing: TX(badge, { fontSize: 11, fontWeight: 600, textColor: C.CARD, singleLine: true }),
+    },
+    minimal: TX(badge, { fontSize: 11, fontWeight: 600, textColor: C.CARD, singleLine: true }),
+    expanded: html`<Column gap=${8} padding=${[10, 12]} width=${300}>
+      <Row gap=${6} alignItems="center">
+        ${TX(t("最新公告"), { fontSize: 11, fontWeight: 600, textColor: C.MUTED, singleLine: true })}
+        ${latest && latest.at ? TX(relTime(latest.at), { fontSize: 11, textColor: C.MUTED, singleLine: true }) : null}
+      </Row>
+      ${TX(shortText((latest && latest.text) || t("暂无数据"), 90), { fontSize: 12, lineHeight: 1.35, textColor: C.CARD })}
+      <Row>
+        <Box padding=${[4, 10]} radius=${6} background=${C.CARD} shrink=${0} cursor="pointer" onClick=${openSite}>
+          ${TX(t("打开官网"), { fontSize: 11, fontWeight: 600, textColor: C.INK, singleLine: true })}
+        </Box>
+      </Row>
+    </Column>`,
+    ...(activity ? { activity } : {}),
+  };
 }
 
 export function panel() {

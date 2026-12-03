@@ -1,12 +1,14 @@
 <bar protocol-version="0"
      id="codex-resets"
      title="Codex Resets"
-     version="0.4.1"
+     version="0.5.0"
      license="Apache-2.0"
      category="ai"
      refresh="2m"
      placements="menubar"
      open-mode="flyout"
+     pause-on-battery="true"
+     notch="true"
      description="Track Codex quota resets and get notified when a new announcement drops."
      homepage="https://github.com/0tt0/codex-resets-bar"
      icon="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjQiIGhlaWdodD0iMjQiIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHBhdGggZD0iTTE2LjAwMDUgMTMuNTk5MkMxNi40OTcyIDEzLjU5OTUgMTYuOTAwNyAxNC4wMDI5IDE2LjkwMDkgMTQuNDk5NkMxNi45MDA5IDE0Ljk5NjUgMTYuNDk3NCAxNS4zOTk3IDE2LjAwMDUgMTUuNEgxMy4wMDA1QzEyLjUwMzUgMTUuNCAxMi4xMDAyIDE0Ljk5NjcgMTIuMTAwMiAxNC40OTk2QzEyLjEwMDQgMTQuMDAyNyAxMi41MDM2IDEzLjU5OTIgMTMuMDAwNSAxMy41OTkySDE2LjAwMDVaIiBmaWxsPSJjdXJyZW50Q29sb3IiLz4KPHBhdGggZD0iTTguMDM3NjUgOC43MjgxMUM4LjQ2Mzc3IDguNDcyODQgOS4wMTYzOCA4LjYxMDc0IDkuMjcyMDMgOS4wMzY3MUwxMC42MTc3IDExLjI3ODlDMTAuODgzNiAxMS43MjIxIDEwLjg4MzQgMTIuMjc3IDEwLjYxNzcgMTIuNzIwM0w5LjI3MjAzIDE0Ljk2MjVDOS4wMTYzMyAxNS4zODg3IDguNDYzODUgMTUuNTI2NyA4LjAzNzY1IDE1LjI3MTFDNy42MTE0MyAxNS4wMTUzIDcuNDczMzMgMTQuNDYyOSA3LjcyOTA2IDE0LjAzNjdMOC45NTA3NCAxMS45OTk2TDcuNzI5MDYgOS45NjI0OUM3LjQ3MzQxIDkuNTM2MjggNy42MTE0NiA4Ljk4MzgyIDguMDM3NjUgOC43MjgxMVoiIGZpbGw9ImN1cnJlbnRDb2xvciIvPgo8cGF0aCBmaWxsLXJ1bGU9ImV2ZW5vZGQiIGNsaXAtcnVsZT0iZXZlbm9kZCIgZD0iTTkuMzMxNiAyLjAzNzY4QzExLjE2NDQgMS41NDY4OCAxMy4wMjY4IDIuMDQ2NjggMTQuMzU2IDMuMjAxNzJDMTYuMDg1OSAyLjg2NTEyIDE3Ljk1MTEgMy4zNjQxOCAxOS4yOTM1IDQuNzA2NjNDMjAuNjM1NiA2LjA0ODgyIDIxLjEzMjYgNy45MTI4OCAyMC43OTY0IDkuNjQyMTdDMjEuOTUyNyAxMC45NzE2IDIyLjQ1MzQgMTIuODM0OSAyMS45NjI1IDE0LjY2ODVDMjEuNDcxMSAxNi41MDI1IDIwLjEwNTEgMTcuODY1NyAxOC40MzkgMTguNDM5QzE3Ljg2NTggMjAuMTA0NyAxNi41MDMgMjEuNDcgMTQuNjY5NSAyMS45NjE1QzEyLjgzNTYgMjIuNDUyOCAxMC45NzI3IDIxLjk1MTkgOS42NDMxMiAyMC43OTU1QzcuOTEzNzEgMjEuMTMxOSA2LjA0OTkzIDIwLjYzNSA0LjcwNzU3IDE5LjI5MjZDMy4zNjU1OCAxNy45NTA1IDIuODY2NTkgMTYuMDg2NiAzLjIwMjY5IDE0LjM1N0MyLjA0NjkzIDEzLjAyNzMgMS41NDc1NyAxMS4xNjM4IDIuMDM4NjMgOS4zMzA2NUMyLjUyOTk3IDcuNDk3NTkgMy44OTQzNiA2LjEzMjgyIDUuNTYwMTEgNS41NTkxN0M2LjEzMzgyIDMuODkzNSA3LjQ5ODM3IDIuNTI4OTEgOS4zMzE2IDIuMDM3NjhaTTEzLjI2MjMgNC42MzUzNEMxMi4zNjA2IDMuODAxNDkgMTEuMDY3IDMuNDM2MSA5Ljc5NzQyIDMuNzc1OTZDOC41Mjc0NSA0LjExNjI2IDcuNTg5MjQgNS4wNzk2IDcuMjI1MTUgNi4yNTI1M0M3LjA4MTQ1IDYuNzE1NzUgNi43MTc1MyA3LjA3OTI4IDYuMjU0NDUgNy4yMjMyM0M1LjA4MTMzIDcuNTg3MDIgNC4xMTg0NCA4LjUyNjIyIDMuNzc3ODkgOS43OTY0N0MzLjQzNzU5IDExLjA2NjcgMy44MDE0OCAxMi4zNjA2IDQuNjM1MzEgMTMuMjYyM0M0Ljk2NDY3IDEzLjYxODQgNS4wOTc3NiAxNC4xMTU0IDQuOTkwNzggMTQuNTg4NUM0LjcxOTM5IDE1Ljc4NjQgNS4wNTEwOSAxNy4wODkxIDUuOTgxMDEgMTguMDE5MUM2LjkxMDg1IDE4Ljk0OSA4LjIxMzQ1IDE5LjI4MDEgOS40MTE2OCAxOS4wMDg0TDkuNTg5NDEgMTguOTc5MUM5Ljk0Njk1IDE4Ljk0MzIgMTAuMzA2NSAxOS4wMzk3IDEwLjU5ODIgMTkuMjQ5NkwxMC43Mzc4IDE5LjM2MzlMMTAuOTExNyAxOS41MTQyQzExLjgwMTUgMjAuMjQwNyAxMy4wMTI3IDIwLjU0MTMgMTQuMjAzNyAyMC4yMjIzQzE1LjQ3MzMgMTkuODgxOCAxNi40MTExIDE4LjkxOTEgMTYuNzc1IDE3Ljc0NTdDMTYuOTE4OSAxNy4yODI0IDE3LjI4MzIgMTYuOTE4NiAxNy43NDY2IDE2Ljc3NUwxNy45NjM0IDE2LjY5OThDMTkuMDM3NiAxNi4yOTIzIDE5LjkwNTEgMTUuMzkzNiAyMC4yMjQyIDE0LjIwMjdDMjAuNTY0MSAxMi45MzI4IDIwLjE5ODkgMTEuNjM4NSAxOS4zNjQ4IDEwLjczNjlDMTkuMDM1MyAxMC4zODA2IDE4LjkwMjEgOS44ODM5OSAxOS4wMDkzIDkuNDEwNzNMMTkuMDUzMyA5LjE4NTE0QzE5LjIzNzIgOC4wNTE0IDE4Ljg5MTcgNi44NTE3NiAxOC4wMjAxIDUuOTgwMDZDMTcuMDkwMSA1LjA1MDAzIDE1Ljc4NjUgNC43MTgyNiAxNC41ODg0IDQuOTg5ODNDMTQuMTE1MyA1LjA5NzEyIDEzLjYxODYgNC45NjQ2NyAxMy4yNjIzIDQuNjM1MzRaIiBmaWxsPSJjdXJyZW50Q29sb3IiLz4KPC9zdmc+">
@@ -23,12 +25,12 @@
            type="bool"
            default="true"
            label="New reset alerts"
-           help="Send a system notification when a new reset announcement appears.">
-      <locale lang="zh-Hans" label="新重置提醒" help="检测到新的额度重置公告时发送系统通知。" />
+           help="Send a system notification when a new reset announcement appears; turn off for silent alerts.">
+      <locale lang="zh-Hans" label="新重置提醒" help="检测到新的额度重置公告时发送系统通知；关闭后通知不发声。" />
     </input>
   </inputs>
 
-  <docs><![CDATA[Data comes from the public codex-resets.com API and is checked every 2 minutes; a system notification fires when a new announcement appears (can be turned off in settings). The panel shows the latest 3 announcements and a four-month reset calendar; see codex-resets.com for the full archive. The interface language follows your Metrix.Bar display language.]]><locale lang="zh-Hans"><![CDATA[数据来自 codex-resets.com 公开 API，每 2 分钟检查一次，出现新公告时发系统通知（可在设置关闭）。面板展示最近 3 条公告与近 4 个月重置日历，完整归档见官网。界面语言跟随 Metrix.Bar 显示语言。]]></locale></docs>
+  <docs><![CDATA[Data comes from the public codex-resets.com API and is checked every 2 minutes; a system notification fires when a new announcement appears (sound can be turned off in settings). The panel shows the latest 3 announcements and a four-month reset calendar; the menubar shows the last 30 days as a mini area chart (regular vs banked); see codex-resets.com for the full archive. The interface language follows your Metrix.Bar display language.]]><locale lang="zh-Hans"><![CDATA[数据来自 codex-resets.com 公开 API，每 2 分钟检查一次，出现新公告时发系统通知（可在设置关闭声音）。面板展示最近 3 条公告与近 4 个月重置日历，菜单栏用迷你面积图显示近 30 天重置密度（常规 / 备用两条），完整归档见官网。界面语言跟随 Metrix.Bar 显示语言。]]></locale></docs>
 
   <script apis="screenshot clipboard shell notification app"><![CDATA[
 // src/api.js
@@ -115,7 +117,9 @@ var I18N = {
     "\u622A\u56FE\u6210\u529F": "\u5DF2\u590D\u5236\u622A\u56FE",
     "\u622A\u56FE\u5931\u8D25": (msg) => "\u622A\u56FE\u5931\u8D25\uFF1A" + msg,
     "\u6258\u76D8\u6700\u8FD1\u91CD\u7F6E": "\u6700\u8FD1\u91CD\u7F6E ",
-    "\u83DC\u5355\u6253\u5F00\u5B98\u7F51": "\u6253\u5F00 codex-resets.com"
+    "\u83DC\u5355\u6253\u5F00\u5B98\u7F51": "\u6253\u5F00 codex-resets.com",
+    "\u6700\u65B0\u516C\u544A": "\u6700\u65B0\u516C\u544A",
+    "\u6253\u5F00\u5B98\u7F51": "\u6253\u5F00\u5B98\u7F51"
   },
   en: {
     "\u526F\u6807\u9898": "Watching Codex resets",
@@ -161,7 +165,9 @@ var I18N = {
     "\u622A\u56FE\u6210\u529F": "Screenshot copied",
     "\u622A\u56FE\u5931\u8D25": (msg) => "Screenshot failed: " + msg,
     "\u6258\u76D8\u6700\u8FD1\u91CD\u7F6E": "last reset ",
-    "\u83DC\u5355\u6253\u5F00\u5B98\u7F51": "Open codex-resets.com"
+    "\u83DC\u5355\u6253\u5F00\u5B98\u7F51": "Open codex-resets.com",
+    "\u6700\u65B0\u516C\u544A": "Latest",
+    "\u6253\u5F00\u5B98\u7F51": "Open site"
   }
 };
 var t = (key, ...args) => {
@@ -215,6 +221,8 @@ async function fetchAll() {
 // src/store.js
 var SNAP_KEY = "snapshot.v1";
 var TZ_KEY = "tz";
+var READ_KEY = "read.v1";
+var ACTIVITY_MS = 30 * 6e4;
 var state = {
   status: null,
   // /status 归一结果
@@ -227,6 +235,16 @@ var state = {
   lastLoadedAt: 0,
   seenId: "",
   // 通知武装
+  readId: "",
+  // 已读点（未读徽章基准）
+  activityId: "",
+  // 刘海 activity 的公告 id
+  activityUntil: 0,
+  // 刘海 activity 失效时间戳
+  caps: { trayContent: false, notch: false },
+  // $metrix.caniuse 是异步的，load 时 await 一次存这里
+  notifyEnabled: true,
+  // 「新重置提醒」开关缓存（reload() 不带 env）
   tz: "local",
   sharing: false
 };
@@ -251,9 +269,23 @@ if (cached && cached.status) {
   state.fetch = "ready";
 }
 state.tz = read(TZ_KEY, "local") === "utc" ? "utc" : "local";
+state.readId = String(read(READ_KEY, "") || "");
 var loading = () => state.fetch === "loading";
 var isSharing = () => state.sharing;
 var phase = () => state.status ? "ready" : state.fetch === "error" ? "problem" : "loading";
+function unreadCount() {
+  if (!state.readId) return 0;
+  const index = state.resets.findIndex((r) => r.id === state.readId);
+  return index > 0 ? index : 0;
+}
+var notchActivity = () => state.activityId && state.activityUntil > Date.now() ? { id: state.activityId, expiresAt: state.activityUntil } : null;
+function markRead() {
+  const latest = state.status && state.status.latest;
+  if (!latest || !latest.id || latest.id === state.readId) return;
+  state.readId = latest.id;
+  write(READ_KEY, state.readId);
+  $metrix.invalidate();
+}
 var openSite = () => $metrix.openURL(SITE);
 function setTz(value) {
   state.tz = value;
@@ -261,11 +293,24 @@ function setTz(value) {
   $metrix.invalidate();
 }
 var inflight = null;
+async function probeCaps() {
+  const probe = async (name) => {
+    try {
+      return !!await $metrix.caniuse(name);
+    } catch {
+      return false;
+    }
+  };
+  const [trayContent2, notch2] = await Promise.all([probe("render.tray.content"), probe("render.notch")]);
+  state.caps = { trayContent: trayContent2, notch: notch2 };
+}
 async function load(env) {
+  if (env && env.inputs) state.notifyEnabled = env.inputs.notifyEnabled !== false;
   try {
     setLang(await $metrix.system("app.locale"));
   } catch {
   }
+  await probeCaps();
   const { status: status2, resets } = await fetchAll();
   state.status = status2;
   state.resets = resets;
@@ -278,14 +323,30 @@ async function load(env) {
 function notify(env, latest) {
   if (!latest || !latest.id) return;
   const changed = state.seenId && state.seenId !== latest.id;
-  const enabled = !(env && env.inputs && env.inputs.notifyEnabled === false);
-  if (changed && enabled) {
-    const body = latest.text.length > 120 ? `${latest.text.slice(0, 117)}\u2026` : latest.text;
-    const note = new Notification(t("\u901A\u77E5\u6807\u9898"), { body: body || t("\u901A\u77E5\u515C\u5E95"), tag: "reset" });
-    if (latest.url) note.onclick = () => $metrix.openURL(latest.url);
-    $metrix.toast(t("\u901A\u77E5\u6807\u9898"));
+  const enabled = state.notifyEnabled !== false;
+  if (changed) {
+    state.activityId = latest.id;
+    state.activityUntil = Date.now() + ACTIVITY_MS;
+    if (enabled) {
+      const body = latest.text.length > 120 ? `${latest.text.slice(0, 117)}\u2026` : latest.text;
+      const note = new Notification(t("\u901A\u77E5\u6807\u9898"), {
+        body: body || t("\u901A\u77E5\u515C\u5E95"),
+        tag: `reset-${latest.id}`,
+        group: "codex-resets",
+        ...latest.at ? { subtitle: relTime(latest.at) } : {}
+      });
+      if (latest.url) note.onclick = () => $metrix.openURL(latest.url);
+      try {
+        if (typeof $metrix.toast === "function") $metrix.toast(t("\u901A\u77E5\u6807\u9898"));
+      } catch {
+      }
+    }
   }
   state.seenId = latest.id;
+  if (!state.readId) {
+    state.readId = latest.id;
+    write(READ_KEY, state.readId);
+  }
 }
 function refresh(env) {
   if (inflight) return inflight;
@@ -567,19 +628,123 @@ function Body() {
       ${Header()}${Hero()}${Watch()}${Stats()}${Calendar()}${Feed()}${Footer()}
     </Column>`;
 }
+var daysSinceLast = () => {
+  const s = state.status;
+  const latest = s && s.latest;
+  return (s && s.daysSinceLast != null ? s.daysSinceLast : null) ?? daysSince(s && s.lastResetAt || latest && latest.at || "");
+};
+var daysBadge = (days) => {
+  const text = `${fmtDays(days)}d`;
+  return text.length > 4 ? "999d" : text;
+};
+var shortText = (text, max) => {
+  const s = String(text || "").replace(/\s+/g, " ").trim();
+  return s.length > max ? `${s.slice(0, max - 1)}\u2026` : s;
+};
+function dayCounts(days) {
+  const buckets = {};
+  for (const r of state.resets) {
+    if (!r.at) continue;
+    const key = r.at.slice(0, 10);
+    const bucket = buckets[key] ||= { regular: 0, banked: 0 };
+    bucket[r.type === "banked" ? "banked" : "regular"] += 1;
+  }
+  const out = [];
+  for (let back = days - 1; back >= 0; back -= 1) {
+    const d = new Date(Date.now() - back * 864e5);
+    out.push(buckets[`${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`] || { regular: 0, banked: 0 });
+  }
+  return out;
+}
+var TRAY_DAYS = 30;
+var TRAY_WIDTH = 119;
+var TRAY_HEIGHT = 22;
+var TRAY_MENU_ANNOUNCEMENTS = 3;
+function trayContent() {
+  if (!state.caps.trayContent) return null;
+  const counts = dayCounts(TRAY_DAYS);
+  const series = (key) => ({
+    name: key === "banked" ? t("\u5FBD\u7AE0\u5907\u7528") : t("\u5FBD\u7AE0\u5E38\u89C4"),
+    points: counts.map((day, index) => ({ x: index, y: day[key] }))
+  });
+  return {
+    type: "Row",
+    props: { width: TRAY_WIDTH, height: TRAY_HEIGHT, alignItems: "center" },
+    children: [{
+      type: "Chart",
+      props: {
+        width: TRAY_WIDTH,
+        height: TRAY_HEIGHT,
+        type: "area",
+        series: [series("regular"), series("banked")]
+      }
+    }]
+  };
+}
+function trayMenu() {
+  const latest = state.status && state.status.latest;
+  const unread = unreadCount();
+  const items = state.resets.slice(0, TRAY_MENU_ANNOUNCEMENTS).map((r, index) => ({
+    id: `announcement-${r.id || index}`,
+    label: shortText(r.text, 40) || t("\u516C\u544A\u6807\u9898"),
+    ...r.at ? { subtitle: relTime(r.at) } : {},
+    onClick: () => $metrix.openURL(r.url || SITE)
+  }));
+  const menu = [{ id: "open-site", label: t("\u83DC\u5355\u6253\u5F00\u5B98\u7F51"), onClick: openSite }];
+  if (items.length) {
+    menu.unshift({
+      id: "announcements",
+      label: t("\u6700\u65B0\u516C\u544A"),
+      ...latest && latest.at ? { subtitle: relTime(latest.at) } : {},
+      ...unread > 0 ? { badge: String(unread) } : {},
+      items
+    });
+  }
+  return menu;
+}
 function tray() {
   const s = state.status;
   const latest = s && s.latest;
-  const days = (s && s.daysSinceLast != null ? s.daysSinceLast : null) ?? daysSince(s && s.lastResetAt || latest && latest.at || "");
+  const days = daysSinceLast();
+  const content = trayContent();
   const item = {
     icon: CODEX_ICON,
     iconTemplate: true,
-    title: days != null ? `${fmtDays(days)}d` : state.error ? "!" : "\u2014",
+    // 不支持 tray.content 的宿主（非 macOS / 旧版）继续用 title 降级
+    title: days != null ? daysBadge(days) : state.error ? "!" : "\u2014",
     tooltip: latest && latest.text ? `Codex Resets \xB7 ${t("\u6258\u76D8\u6700\u8FD1\u91CD\u7F6E")}${relTime(latest.at)} \xB7 ${latest.text.slice(0, 60)}` : "Codex Resets",
-    menu: [{ label: t("\u83DC\u5355\u6253\u5F00\u5B98\u7F51"), onClick: openSite }]
+    menu: trayMenu(),
+    ...content ? { content } : {}
   };
   if (!state.status && state.error) item.error = state.error;
   return item;
+}
+function notch() {
+  if (!state.caps.notch) return null;
+  const latest = state.status && state.status.latest;
+  const days = daysSinceLast();
+  const badge = days != null ? daysBadge(days) : "\u2014";
+  const activity = notchActivity();
+  return {
+    compact: {
+      leading: Icon("refresh-cw", 12, C.CARD),
+      trailing: TX(badge, { fontSize: 11, fontWeight: 600, textColor: C.CARD, singleLine: true })
+    },
+    minimal: TX(badge, { fontSize: 11, fontWeight: 600, textColor: C.CARD, singleLine: true }),
+    expanded: html`<Column gap=${8} padding=${[10, 12]} width=${300}>
+      <Row gap=${6} alignItems="center">
+        ${TX(t("\u6700\u65B0\u516C\u544A"), { fontSize: 11, fontWeight: 600, textColor: C.MUTED, singleLine: true })}
+        ${latest && latest.at ? TX(relTime(latest.at), { fontSize: 11, textColor: C.MUTED, singleLine: true }) : null}
+      </Row>
+      ${TX(shortText(latest && latest.text || t("\u6682\u65E0\u6570\u636E"), 90), { fontSize: 12, lineHeight: 1.35, textColor: C.CARD })}
+      <Row>
+        <Box padding=${[4, 10]} radius=${6} background=${C.CARD} shrink=${0} cursor="pointer" onClick=${openSite}>
+          ${TX(t("\u6253\u5F00\u5B98\u7F51"), { fontSize: 11, fontWeight: 600, textColor: C.INK, singleLine: true })}
+        </Box>
+      </Row>
+    </Column>`,
+    ...activity ? { activity } : {}
+  };
 }
 function panel() {
   const inner = isSharing() ? html`<Column fillWidth height=${SHOT_HEIGHT} background=${C.PAPER}>${Body()}</Column>` : html`<Scroll grow=${1} basis=${0} fillWidth>${Body()}</Scroll>`;
@@ -589,15 +754,23 @@ function panel() {
 
 // src/main.js
 var main_default = {
+  // env.reason 可能为 "resume"（休眠唤醒后补跑的定时任务），一律照常刷新
   async scheduled(env) {
     await refresh(env);
   },
   render() {
-    return { tray: tray(), panel: panel() };
+    const notchView = notch();
+    return { tray: tray(), panel: panel(), ...notchView ? { notch: notchView } : {} };
   },
   event(name, payload) {
-    if (name === "lifecycle" && payload && payload.type === "expand" && !loading() && phase() === "ready") {
-      if (Date.now() - state.lastLoadedAt > 12e4) reload();
+    if (!payload) return;
+    if (name === "system" && payload.type === "power.resume") {
+      void refresh();
+      return;
+    }
+    if (name === "lifecycle" && payload.type === "expand") {
+      markRead();
+      if (!loading() && phase() === "ready" && Date.now() - state.lastLoadedAt > 12e4) reload();
     }
   }
 };

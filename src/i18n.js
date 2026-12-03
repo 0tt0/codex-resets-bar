@@ -66,6 +66,8 @@ const I18N = {
     "截图失败": msg => "截图失败：" + msg,
     "托盘最近重置": "最近重置 ",
     "菜单打开官网": "打开 codex-resets.com",
+    "最新公告": "最新公告",
+    "打开官网": "打开官网",
   },
   en: {
     "副标题": "Watching Codex resets",
@@ -112,6 +114,8 @@ const I18N = {
     "截图失败": msg => "Screenshot failed: " + msg,
     "托盘最近重置": "last reset ",
     "菜单打开官网": "Open codex-resets.com",
+    "最新公告": "Latest",
+    "打开官网": "Open site",
   },
 };
 

@@ -10,12 +10,12 @@ A menu bar dashboard for [Metrix.Bar](https://metrix.bar) that watches OpenAI Co
 
 Open the link, then open the downloaded file — Metrix.Bar imports `.bar` files directly.
 
-- [`codex-resets.bar`](https://cdn.jsdelivr.net/gh/0tt0/codex-resets-bar@v0.4.1/codex-resets.bar)
+- [`codex-resets.bar`](https://cdn.jsdelivr.net/gh/0tt0/codex-resets-bar@v0.5.0/codex-resets.bar)
 
 Or paste this into your browser's address bar to import straight from the CDN:
 
 ```text
-metrixbar://install?url=https%3A%2F%2Fcdn.jsdelivr.net%2Fgh%2F0tt0%2Fcodex-resets-bar%40v0.4.1%2Fcodex-resets.bar&sha256=37037299d08f08104c5f52649f70f1ab07a7970213edde3088c5e711e38c703d
+metrixbar://install?url=https%3A%2F%2Fcdn.jsdelivr.net%2Fgh%2F0tt0%2Fcodex-resets-bar%40v0.5.0%2Fcodex-resets.bar&sha256=edfa143b0f743f5c53baa92eda51cebe5925a1ab22908a0d8434720f7cdc08c7
 ```
 
 GitHub strips custom schemes from rendered Markdown, so that link is copyable text rather than a clickable anchor.
@@ -27,8 +27,11 @@ The dashboard language follows your Metrix.Bar display language — Chinese for 
 - **How long since the last reset**, in local time or UTC.
 - **Regular vs. banked** resets, labelled differently.
 - **A four-month calendar** — the rhythm, not just the latest entry.
+- **A menubar dot strip** — the last 30 days at a glance, orange for regular and peach for banked resets.
 - **Pace**: resets in 30 days, average interval, days since the last.
 - **A notification when a new announcement drops**, and never a stale one on install. Click it to jump straight to the announcement.
+- **A menu with the latest announcements** — unread count, how long ago, and one click to open any of them.
+- **Notch support (Plus)** — days since the last reset in the notch, with the latest announcement on click.
 - **Cached data after a restart or offline**: the last good data is shown, marked as last failed.
 - **One-click screenshot sharing.**
 
