@@ -67,7 +67,7 @@ const template = js => `<bar protocol-version="0"
     </input>
   </inputs>
 
-  <docs><![CDATA[Data comes from the public codex-resets.com API and is checked every 2 minutes; a system notification fires when a new announcement appears (sound can be turned off in settings). The panel shows the latest 3 announcements and a four-month reset calendar; the menubar shows the last 30 days as a mini area chart (regular vs banked); see codex-resets.com for the full archive. The interface language follows your Metrix.Bar display language.]]><locale lang="zh-Hans"><![CDATA[数据来自 codex-resets.com 公开 API，每 2 分钟检查一次，出现新公告时发系统通知（可在设置关闭声音）。面板展示最近 3 条公告与近 4 个月重置日历，菜单栏用迷你面积图显示近 30 天重置密度（常规 / 备用两条），完整归档见官网。界面语言跟随 Metrix.Bar 显示语言。]]></locale></docs>
+  <docs><![CDATA[Data comes from the public codex-resets.com API and is checked every 2 minutes; a system notification fires when a new announcement appears (sound can be turned off in settings). The panel shows the latest 3 announcements and a four-month reset calendar; the menubar shows only days since the last reset; see codex-resets.com for the full archive. The interface language follows your Metrix.Bar display language.]]><locale lang="zh-Hans"><![CDATA[数据来自 codex-resets.com 公开 API，每 2 分钟检查一次，出现新公告时发系统通知（可在设置关闭声音）。面板展示最近 3 条公告与近 4 个月重置日历，菜单栏只显示距上次重置的天数，完整归档见官网。界面语言跟随 Metrix.Bar 显示语言。]]></locale></docs>
 
   <script apis="${APIS.join(" ")}"><![CDATA[
 ${js}

@@ -28,7 +28,7 @@ export const state = {
   readId: "",        // 已读点（未读徽章基准）
   activityId: "",    // 刘海 activity 的公告 id
   activityUntil: 0,  // 刘海 activity 失效时间戳
-  caps: { trayContent: false, notch: false }, // $metrix.caniuse 是异步的，load 时 await 一次存这里
+  caps: { notch: false }, // $metrix.caniuse 是异步的，load 时 await 一次存这里
   notifyEnabled: true, // 「新重置提醒」开关缓存（reload() 不带 env）
   tz: "local",
   sharing: false,
@@ -102,8 +102,7 @@ async function probeCaps() {
   const probe = async name => {
     try { return !!(await $metrix.caniuse(name)); } catch { return false; }
   };
-  const [trayContent, notch] = await Promise.all([probe("render.tray.content"), probe("render.notch")]);
-  state.caps = { trayContent, notch };
+  state.caps = { notch: await probe("render.notch") };
 }
 
 async function load(env) {

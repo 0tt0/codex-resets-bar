@@ -238,56 +238,7 @@ const shortText = (text, max) => {
   return s.length > max ? `${s.slice(0, max - 1)}…` : s;
 };
 
-/** 最近 N 天每天的重置密度（local 日期；按 regular / banked 分开计数） */
-function dayCounts(days) {
-  const buckets = {};
-  for (const r of state.resets) {
-    if (!r.at) continue;
-    const key = r.at.slice(0, 10);
-    const bucket = (buckets[key] ||= { regular: 0, banked: 0 });
-    bucket[r.type === "banked" ? "banked" : "regular"] += 1;
-  }
-  const out = [];
-  for (let back = days - 1; back >= 0; back -= 1) {
-    const d = new Date(Date.now() - back * 864e5);
-    out.push(buckets[`${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`] || { regular: 0, banked: 0 });
-  }
-  return out;
-}
-
-// 托盘面积图：近 30 天，宽 119（16..240 整数）、height 必须字面量 22
-const TRAY_DAYS = 30;
-const TRAY_WIDTH = 119;
-const TRAY_HEIGHT = 22;
 const TRAY_MENU_ANNOUNCEMENTS = 3;
-
-/**
- * tray.content（仅 macOS，需 caniuse("render.tray.content")）：近 30 天重置密度面积图。
- * 宿主类型 Metrix.TrayContentRoot 要求根节点带 type，尺寸在 props.width/props.height；
- * 这里只有 Row / Chart 两种节点，Box/background 等面板组件在 tray.content 里不存在。
- * 双色：两条 series（regular / banked）对应日历的橙 / 蜜桃两种类型。
- */
-function trayContent() {
-  if (!state.caps.trayContent) return null;
-  const counts = dayCounts(TRAY_DAYS);
-  const series = key => ({
-    name: key === "banked" ? t("徽章备用") : t("徽章常规"),
-    points: counts.map((day, index) => ({ x: index, y: day[key] })),
-  });
-  return {
-    type: "Row",
-    props: { width: TRAY_WIDTH, height: TRAY_HEIGHT, alignItems: "center" },
-    children: [{
-      type: "Chart",
-      props: {
-        width: TRAY_WIDTH,
-        height: TRAY_HEIGHT,
-        type: "area",
-        series: [series("regular"), series("banked")],
-      },
-    }],
-  };
-}
 
 /** tray.menu：未读徽章 + 最新公告相对时间 + 最近 3 条子菜单；菜单项带 id 便于就地 patch */
 function trayMenu() {
@@ -318,15 +269,13 @@ export function tray() {
   const s = state.status;
   const latest = s && s.latest;
   const days = daysSinceLast();
-  const content = trayContent();
   const item = {
     icon: CODEX_ICON,
     iconTemplate: true,
-    // 不支持 tray.content 的宿主（非 macOS / 旧版）继续用 title 降级
+    // 菜单栏保持极简：只有天数（+ 图标/tooltip/menu），不嵌迷你图
     title: days != null ? daysBadge(days) : state.error ? "!" : "—",
     tooltip: latest && latest.text ? `Codex Resets · ${t("托盘最近重置")}${relTime(latest.at)} · ${latest.text.slice(0, 60)}` : "Codex Resets",
     menu: trayMenu(),
-    ...(content ? { content } : {}),
   };
   if (!state.status && state.error) item.error = state.error;
   return item;

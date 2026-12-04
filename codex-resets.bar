@@ -30,7 +30,7 @@
     </input>
   </inputs>
 
-  <docs><![CDATA[Data comes from the public codex-resets.com API and is checked every 2 minutes; a system notification fires when a new announcement appears (sound can be turned off in settings). The panel shows the latest 3 announcements and a four-month reset calendar; the menubar shows the last 30 days as a mini area chart (regular vs banked); see codex-resets.com for the full archive. The interface language follows your Metrix.Bar display language.]]><locale lang="zh-Hans"><![CDATA[数据来自 codex-resets.com 公开 API，每 2 分钟检查一次，出现新公告时发系统通知（可在设置关闭声音）。面板展示最近 3 条公告与近 4 个月重置日历，菜单栏用迷你面积图显示近 30 天重置密度（常规 / 备用两条），完整归档见官网。界面语言跟随 Metrix.Bar 显示语言。]]></locale></docs>
+  <docs><![CDATA[Data comes from the public codex-resets.com API and is checked every 2 minutes; a system notification fires when a new announcement appears (sound can be turned off in settings). The panel shows the latest 3 announcements and a four-month reset calendar; the menubar shows only days since the last reset; see codex-resets.com for the full archive. The interface language follows your Metrix.Bar display language.]]><locale lang="zh-Hans"><![CDATA[数据来自 codex-resets.com 公开 API，每 2 分钟检查一次，出现新公告时发系统通知（可在设置关闭声音）。面板展示最近 3 条公告与近 4 个月重置日历，菜单栏只显示距上次重置的天数，完整归档见官网。界面语言跟随 Metrix.Bar 显示语言。]]></locale></docs>
 
   <script apis="screenshot clipboard shell notification app"><![CDATA[
 // src/api.js
@@ -241,7 +241,7 @@ var state = {
   // 刘海 activity 的公告 id
   activityUntil: 0,
   // 刘海 activity 失效时间戳
-  caps: { trayContent: false, notch: false },
+  caps: { notch: false },
   // $metrix.caniuse 是异步的，load 时 await 一次存这里
   notifyEnabled: true,
   // 「新重置提醒」开关缓存（reload() 不带 env）
@@ -301,8 +301,7 @@ async function probeCaps() {
       return false;
     }
   };
-  const [trayContent2, notch2] = await Promise.all([probe("render.tray.content"), probe("render.notch")]);
-  state.caps = { trayContent: trayContent2, notch: notch2 };
+  state.caps = { notch: await probe("render.notch") };
 }
 async function load(env) {
   if (env && env.inputs) state.notifyEnabled = env.inputs.notifyEnabled !== false;
@@ -641,46 +640,7 @@ var shortText = (text, max) => {
   const s = String(text || "").replace(/\s+/g, " ").trim();
   return s.length > max ? `${s.slice(0, max - 1)}\u2026` : s;
 };
-function dayCounts(days) {
-  const buckets = {};
-  for (const r of state.resets) {
-    if (!r.at) continue;
-    const key = r.at.slice(0, 10);
-    const bucket = buckets[key] ||= { regular: 0, banked: 0 };
-    bucket[r.type === "banked" ? "banked" : "regular"] += 1;
-  }
-  const out = [];
-  for (let back = days - 1; back >= 0; back -= 1) {
-    const d = new Date(Date.now() - back * 864e5);
-    out.push(buckets[`${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`] || { regular: 0, banked: 0 });
-  }
-  return out;
-}
-var TRAY_DAYS = 30;
-var TRAY_WIDTH = 119;
-var TRAY_HEIGHT = 22;
 var TRAY_MENU_ANNOUNCEMENTS = 3;
-function trayContent() {
-  if (!state.caps.trayContent) return null;
-  const counts = dayCounts(TRAY_DAYS);
-  const series = (key) => ({
-    name: key === "banked" ? t("\u5FBD\u7AE0\u5907\u7528") : t("\u5FBD\u7AE0\u5E38\u89C4"),
-    points: counts.map((day, index) => ({ x: index, y: day[key] }))
-  });
-  return {
-    type: "Row",
-    props: { width: TRAY_WIDTH, height: TRAY_HEIGHT, alignItems: "center" },
-    children: [{
-      type: "Chart",
-      props: {
-        width: TRAY_WIDTH,
-        height: TRAY_HEIGHT,
-        type: "area",
-        series: [series("regular"), series("banked")]
-      }
-    }]
-  };
-}
 function trayMenu() {
   const latest = state.status && state.status.latest;
   const unread = unreadCount();
@@ -706,15 +666,13 @@ function tray() {
   const s = state.status;
   const latest = s && s.latest;
   const days = daysSinceLast();
-  const content = trayContent();
   const item = {
     icon: CODEX_ICON,
     iconTemplate: true,
-    // 不支持 tray.content 的宿主（非 macOS / 旧版）继续用 title 降级
+    // 菜单栏保持极简：只有天数（+ 图标/tooltip/menu），不嵌迷你图
     title: days != null ? daysBadge(days) : state.error ? "!" : "\u2014",
     tooltip: latest && latest.text ? `Codex Resets \xB7 ${t("\u6258\u76D8\u6700\u8FD1\u91CD\u7F6E")}${relTime(latest.at)} \xB7 ${latest.text.slice(0, 60)}` : "Codex Resets",
-    menu: trayMenu(),
-    ...content ? { content } : {}
+    menu: trayMenu()
   };
   if (!state.status && state.error) item.error = state.error;
   return item;
