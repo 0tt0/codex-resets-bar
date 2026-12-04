@@ -49,6 +49,8 @@ pnpm build      # src/ → codex-resets.bar
 pnpm check      # XML、脚本语法、与 src/ 构建一致
 ```
 
+- `pnpm-workspace.yaml` 的 `allowBuilds: esbuild` 是 pnpm 12 的构建脚本授权；`package.json` 里的 `pnpm.onlyBuiltDependencies` 在 pnpm 12 已被忽略（实测打 WARN），不要再往 package.json 里加。
+
 ## 宿主能力边界（实测）
 
 - **离线兜底用 localStorage，不用 `caches`**：少一个 `apis` 权限，逻辑也少一层。缓存的是归一后的 `{status, resets, at}`。
