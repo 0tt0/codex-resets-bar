@@ -9,11 +9,11 @@ import { join } from "node:path";
 import { CODEX_ICON } from "./src/brand.js";
 
 const OUT = "codex-resets.bar";
-const VERSION = "0.5.0";
+const VERSION = "0.5.1";
 
 // <script apis> 的唯一来源：声明必须覆盖调用点，且不留未用声明（由 auditApis 校验）。
 // shell = $metrix.openURL / openPath / showItemInFolder / beep；app = $metrix.system("app.…")。
-const APIS = ["screenshot", "clipboard", "shell", "notification", "app"];
+const APIS = ["screenshot", "clipboard", "shell", "notification", "app", "localStorage"];
 
 async function bundle() {
   const result = await build({
@@ -42,6 +42,7 @@ const template = js => `<bar protocol-version="0"
      license="Apache-2.0"
      category="ai"
      refresh="2m"
+     keep-alive="true"
      placements="menubar"
      open-mode="flyout"
      pause-on-battery="true"
@@ -131,7 +132,7 @@ const WEB_API_CALLS = [
   { api: "notification", what: "new Notification", pattern: /\bnew\s+Notification\b/ },
   { api: "clipboard", what: "navigator.clipboard", pattern: /\bnavigator\.clipboard\b/ },
   { api: "caches", what: "globalThis.caches", pattern: /\bglobalThis\.caches\b/ },
-  { api: null, what: "localStorage", pattern: /\b(?:globalThis\.)?localStorage\b/ },
+  { api: "localStorage", what: "localStorage", pattern: /\b(?:globalThis\.)?localStorage\b/ },
   { api: null, what: "matchMedia", pattern: /\bmatchMedia\s*\(/ },
 ];
 
