@@ -49,14 +49,16 @@ var FEED_COUNT = 3;
 // src/time.js
 import dayjs from "https://esm.sh/dayjs";
 import relativeTime from "https://esm.sh/dayjs/plugin/relativeTime";
+import utc from "https://esm.sh/dayjs/plugin/utc";
 import "https://esm.sh/dayjs/locale/zh-cn";
 dayjs.extend(relativeTime);
+dayjs.extend(utc);
 var at = (value) => dayjs(value).locale(LANG() === "zh" ? "zh-cn" : "en");
 var relTime = (iso) => at(iso).isValid() ? at(iso).fromNow() : "\u2014";
-var absTime = (iso, utc = false) => {
+var absTime = (iso, utc2 = false) => {
   const d = at(iso);
   if (!d.isValid()) return "\u2014";
-  return `${(utc ? d.utc() : d).format("YYYY-MM-DD HH:mm")}${utc ? " UTC" : ""}`;
+  return `${(utc2 ? d.utc() : d).format("YYYY-MM-DD HH:mm")}${utc2 ? " UTC" : ""}`;
 };
 var pad2 = (n) => String(n).padStart(2, "0");
 var hhmm = (ts) => dayjs(ts).format("HH:mm");

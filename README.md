@@ -12,12 +12,12 @@ A menu bar dashboard for [Metrix.Bar](https://metrix.bar) that watches OpenAI Co
 
 Open the link, then open the downloaded file — Metrix.Bar imports `.bar` dashboards directly.
 
-- [`codex-resets.bar`](https://cdn.jsdelivr.net/gh/0tt0/codex-resets-bar@v0.5.0/codex-resets.bar)
+- [`codex-resets.bar`](https://cdn.jsdelivr.net/gh/0tt0/codex-resets-bar@v0.5.1/codex-resets.bar)
 
 Or paste this into your browser's address bar to import straight from the CDN:
 
 ```text
-metrixbar://install?url=https%3A%2F%2Fcdn.jsdelivr.net%2Fgh%2F0tt0%2Fcodex-resets-bar%40v0.5.0%2Fcodex-resets.bar&sha256=1664566545a2fbbb9c033766932a99f14902a37054f37addf44e4904a4521df7
+metrixbar://install?url=https%3A%2F%2Fcdn.jsdelivr.net%2Fgh%2F0tt0%2Fcodex-resets-bar%40v0.5.1%2Fcodex-resets.bar&sha256=50d9dc3d3d6cfbd49d3521b04268c3be441e6902b59357db3eead9e02b7636df
 ```
 
 GitHub strips custom schemes from rendered Markdown, so that link is copyable text rather than a clickable anchor.
