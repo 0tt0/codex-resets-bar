@@ -12,12 +12,12 @@
 
 打开下面的链接，再打开下载到的文件即可——Metrix.Bar 能直接导入 `.bar` 看板。
 
-- [`codex-resets.bar`](https://cdn.jsdelivr.net/gh/0tt0/codex-resets-bar@v0.5.1/codex-resets.bar)
+- [`codex-resets.bar`](https://cdn.jsdelivr.net/gh/0tt0/codex-resets-bar@v0.5.2/codex-resets.bar)
 
 或者把下面这串粘到浏览器地址栏，直接从 CDN 导入：
 
 ```text
-metrixbar://install?url=https%3A%2F%2Fcdn.jsdelivr.net%2Fgh%2F0tt0%2Fcodex-resets-bar%40v0.5.1%2Fcodex-resets.bar&sha256=50d9dc3d3d6cfbd49d3521b04268c3be441e6902b59357db3eead9e02b7636df
+metrixbar://install?url=https%3A%2F%2Fcdn.jsdelivr.net%2Fgh%2F0tt0%2Fcodex-resets-bar%40v0.5.2%2Fcodex-resets.bar&sha256=db3d21b9b1dff0eeab01b2f3478b7b40534afd5cb415967f0b3a3c68aae5e494
 ```
 
 GitHub 会过滤掉 Markdown 里的自定义 scheme，所以这行是待复制的文本而不是可点的链接。

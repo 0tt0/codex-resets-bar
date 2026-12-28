@@ -9,7 +9,7 @@ import { join } from "node:path";
 import { CODEX_ICON } from "./src/brand.js";
 
 const OUT = "codex-resets.bar";
-const VERSION = "0.5.1";
+const VERSION = "0.5.2";
 
 // <script apis> 的唯一来源：声明必须覆盖调用点，且不留未用声明（由 auditApis 校验）。
 // shell = $metrix.openURL / openPath / showItemInFolder / beep；app = $metrix.system("app.…")。

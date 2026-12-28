@@ -1,6 +1,6 @@
 {
   "name": "codex-resets-bar",
-  "version": "0.5.1",
+  "version": "0.5.2",
   "private": true,
   "description": "Metrix.Bar menu bar dashboard tracking OpenAI Codex quota reset announcements (codex-resets.com)",
   "type": "module",
